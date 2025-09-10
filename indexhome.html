@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ठाकुर देव गणेश उत्सव समिति</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Header Animation */
+    header {
+      background: linear-gradient(90deg, #b71c1c, #4a148c);
+      background-size: 400% 400%;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      animation: headerAnimation 10s ease infinite;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+    header h1 { margin:0; font-size:2.2rem; }
+    @keyframes headerAnimation {
+      0% { background-position:0% 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
+
+    /* Slider */
+    .slider { position: relative; overflow: hidden; width:100%; height:420px; border-bottom:5px solid #b71c1c; }
+    .slides { display:flex; transition: transform 0.8s ease-in-out; }
+    .slides img { min-width:100%; height:420px; object-fit:cover; filter:brightness(90%); }
+    .prev, .next {
+      cursor:pointer; position:absolute; top:50%; padding:12px; color:white; font-weight:bold; font-size:22px; border-radius:50%; user-select:none; background: rgba(0,0,0,0.6); transform:translateY(-50%);
+    }
+    .next { right:10px; }
+    .prev { left:10px; }
+    .prev:hover, .next:hover { background: rgba(255,87,34,0.9); }
+    .dots { text-align:center; position:absolute; width:100%; bottom:15px; }
+    .dot { height:14px; width:14px; margin:0 5px; background-color:#bbb; border-radius:50%; display:inline-block; cursor:pointer; transition:0.3s; }
+    .active { background-color:#ff5722; transform:scale(1.2); }
+
+    /* Section Scroll Animation */
+    section { opacity:0; transform:translateY(30px); transition: all 0.8s ease-out; }
+    section.show { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+  <!-- Header -->
+  <header>
+    <h1>ठाकुर देव गणेश उत्सव समिति चिचलगोंदी</h1>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="bg-red-800 sticky top-0 z-50 flex flex-wrap justify-center">
+    <a href="#home" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">Home</a>
+    <a href="#about" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">About Us</a>
+    <a href="#events" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">Events</a>
+    <a href="#gallery" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">Gallery</a>
+    <a href="#members" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">सदस्य</a>
+    <a href="#admin" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">Admin</a>
+    <a href="#contact" class="text-white px-4 py-3 font-bold relative hover:text-yellow-400 transition">Contact</a>
+  </nav>
+
+  <!-- Slider -->
+  <div class="slider" id="home">
+    <div class="slides" id="slides">
+      <img src="ganesh5.jpg" alt="Ganesh 1">
+      <img src="ganesh2.jpg" alt="Ganesh 2">
+      <img src="ganesh4.jpg" alt="Ganesh 3">
+      <img src="ganesh3.jpg" alt="Ganesh 4">
+    </div>
+    <a class="prev" onclick="moveSlide(-1)">❮</a>
+    <a class="next" onclick="moveSlide(1)">❯</a>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">हमारे बारे में</h2>
+    <p class="text-gray-700">यह समिति हर वर्ष भव्य रूप से गणेश उत्सव का आयोजन करती है। हमारा उद्देश्य सामाजिक और सांस्कृतिक कार्यक्रमों के माध्यम से समाज को जोड़ना है। इस अवसर पर हम विभिन्न सांस्कृतिक प्रस्तुतियाँ, संगीत और नृत्य कार्यक्रम, बच्चों और बुज़ुर्गों के लिए विशेष गतिविधियाँ, और समाजिक संदेश देने वाले कार्यक्रम आयोजित करते हैं। हमारा प्रयास है कि प्रत्येक व्यक्ति इस उत्सव में भाग लेकर आनंदित हो और समाज में भाईचारा, सद्भाव और एकता की भावना को मजबूत किया जा सके। इसके अतिरिक्त, हम पर्यावरण के प्रति जागरूकता फैलाने के लिए “हरित गणेश” अभियान भी चलाते हैं, जिसमें प्राकृतिक और पारंपरिक सामग्री से गणेश प्रतिमाएँ बनाई जाती हैं। इस तरह हमारा उत्सव न केवल धार्मिक श्रद्धा का प्रतीक है, बल्कि सामाजिक और सांस्कृतिक समरसता का भी अद्भुत उदाहरण बनता है।</p>
+  </section>
+
+  <!-- Events Section -->
+  <section id="events" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">कार्यक्रम</h2>
+    <p class="text-gray-700">गणेश चतुर्थी के दौरान प्रतिदिन भक्ति, सांस्कृतिक और सामाजिक कार्यक्रम आयोजित किए जाते हैं।</p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">गैलरी</h2>
+    <p class="text-gray-700 text-center mb-6">यहाँ हमारे पिछले आयोजनों की तस्वीरें दिखाई जाएँगी।</p>
+
+    <!-- Upload Button -->
+    <label class="inline-block mb-6 px-6 py-3 bg-red-700 text-white font-semibold rounded-lg cursor-pointer hover:bg-red-800 transition">
+      फोटो अपलोड करें
+      <input type="file" id="photoUpload" accept="image/*" multiple class="hidden">
+    </label>
+
+    <!-- Gallery Preview -->
+    <div id="galleryPreview" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Members Section -->
+  <section id="members" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">सदस्य</h2>
+    <p class="text-gray-700">यहाँ समिति के सभी सदस्यों की सूची और जानकारी होगी।</p>
+  </section>
+
+  <!-- Admin Section -->
+  <section id="admin" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">Admin</h2>
+    <p class="text-gray-700">यहाँ से समिति के अधिकारी वेबसाइट को अपडेट और प्रबंधित कर सकेंगे।</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="p-6 max-w-5xl mx-auto bg-white rounded-xl shadow-md mt-10 mb-10">
+    <h2 class="text-3xl text-pink-600 font-bold mb-4 border-b-4 border-yellow-400 inline-block pb-2">संपर्क करें</h2>
+    <p class="text-gray-700 text-center">
+      पता: ठाकुर देव मंदिर प्रांगण, चिचलगोंदी<br>
+      फ़ोन: +91-XXXXXXXXXX<br>
+      ईमेल: ganeshutsav@gmail.com
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-red-900 to-purple-900 text-white text-center p-5 text-sm">
+    © 2025 ठाकुर देव गणेश उत्सव समिति चिचलगोंदी, जिला-बालोद, छत्तीसगढ़ | सभी अधिकार सुरक्षित
+  </footer>
+
+  <!-- Slider & Scroll JS -->
+  <script>
+    let slideIndex = 0;
+    const slides = document.getElementById('slides');
+    const dotsContainer = document.getElementById('dots');
+    const totalSlides = slides.children.length;
+
+    for (let i=0;i<totalSlides;i++){
+      const dot=document.createElement('span');
+      dot.classList.add('dot');
+      dot.setAttribute('onclick',`currentSlide(${i})`);
+      dotsContainer.appendChild(dot);
+    }
+    const dots=document.getElementsByClassName('dot');
+
+    function showSlide(index){
+      if(index>=totalSlides) slideIndex=0;
+      if(index<0) slideIndex=totalSlides-1;
+      slides.style.transform='translateX(' + (-slideIndex*100) + '%)';
+      for(let i=0;i<dots.length;i++){dots[i].classList.remove('active');}
+      dots[slideIndex].classList.add('active');
+    }
+    function moveSlide(step){ slideIndex+=step; showSlide(slideIndex); }
+    function currentSlide(index){ slideIndex=index; showSlide(slideIndex); }
+    setInterval(()=>{slideIndex++; showSlide(slideIndex);},4000);
+    showSlide(slideIndex);
+
+    // Scroll animation
+    const sections = document.querySelectorAll('section');
+    const revealOnScroll = () => {
+      sections.forEach(section=>{
+        const rect=section.getBoundingClientRect();
+        if(rect.top<window.innerHeight-100){ section.classList.add('show'); }
+      });
+    };
+    window.addEventListener('scroll',revealOnScroll);
+    window.addEventListener('load',revealOnScroll);
+
+    // Gallery Upload
+    const photoUpload = document.getElementById('photoUpload');
+    const galleryPreview = document.getElementById('galleryPreview');
+
+    photoUpload.addEventListener('change', (event)=>{
+      const files = Array.from(event.target.files);
+      files.forEach(file=>{
+        const reader=new FileReader();
+        reader.onload=(e)=>{
+          const container=document.createElement('div');
+          container.className="relative rounded-lg overflow-hidden shadow-lg group";
+
+          const img=document.createElement('img');
+          img.src=e.target.result;
+          img.className="w-full h-40 object-cover transform transition duration-300 group-hover:scale-105";
+          container.appendChild(img);
+
+          const removeBtn=document.createElement('button');
+          removeBtn.innerText='✖';
+          removeBtn.className="absolute top-2 right-2 bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition";
+          removeBtn.addEventListener('click',()=>{ galleryPreview.removeChild(container); });
+          container.appendChild(removeBtn);
+
+          galleryPreview.appendChild(container);
+        }
+        reader.readAsDataURL(file);
+      });
+      event.target.value='';
+    });
+  </script>
+</body>
+</html>
